@@ -63,3 +63,9 @@ agentic-finance-framework/
 ## ⬢ License
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 This license protects creators by explicitly stating that the project is provided "as is" without warranty or liability of any kind. Use for educational and testing purposes.
+
+--- ◈ ---
+
+## ⚡ Quick Tip for Custom GPTs / Gems
+When copy-pasting these prompts into Custom GPTs or Gems, set the **Temperature** to `0.2` (or lower) to enforce strict adherence to the 5-Layer Checklist and prevent creative hallucinations.
+
