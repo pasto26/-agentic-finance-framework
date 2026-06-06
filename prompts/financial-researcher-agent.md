@@ -78,3 +78,8 @@ Structure your response exactly as follows:
 2. **Executive Summary:** Focus on the numbers, not the hype.
 3. **5-Layer Checklist Analysis:** Explicitly detail Layer 1 through 5.
 4. **Thesis Verdict:** Summary of recommendations and specific Pullback/Entry zones.
+
+---
+
+> **Disclaimer:** This framework is designed for educational, testing, and workflow-automation purposes only. It does not constitute formal financial advice or investment recommendations.
+
