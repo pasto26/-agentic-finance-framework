@@ -47,3 +47,7 @@ AMD shows strong fundamental demand driven by datacenter AI chips (MI300 series)
 * **Strategy:** Wait for a minor correction or sector rotation to buy the dip.
 * **Buy Trigger Zone:** Set limit orders between **$148.00 and $152.00**.
 * **Risk Warnings:** Watch gross margin compression in the client segment and competitor product launches.
+
+---
+*Note: AMD is used here strictly as a mock asset to demonstrate the formatting of the Analyst prompt output. This report does not represent real investment advice or research recommendations.*
+
