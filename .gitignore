@@ -1,0 +1,12 @@
+# Ignore OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Ignore local config files
+.env
+*.local
+node_modules/
+dist/
+build/
+*.log
