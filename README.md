@@ -1,8 +1,10 @@
 # Agentic Finance Framework
 
-Structured prompts for equity research and portfolio review, with a runnable example that keeps arithmetic separate from AI interpretation and checks the resulting numerical claim.
+A research checklist for U.S. stocks, with offline Python scripts that calculate free cash flow (FCF) and check an AI response against the supplied figures.
 
-Use source data for facts, code for repeatable calculations, and the model to explain results and limitations. The framework helps make the reasoning auditable; it does not certify the data, guarantee model behavior, or recommend trades.
+The checklist is designed around SEC filings. The scripts do not fetch filings, quotes, or market data. The examples use fictional figures, and the workflow has not been tested with non-SEC disclosures.
+
+Use the filing for facts, Python for arithmetic, and the model to explain the result. A matching answer means it agrees with the supplied figures, not that the source has been verified.
 
 ## Start here: reproduce one calculation
 
@@ -38,7 +40,7 @@ Prepare both amounts from the same issuer, period, currency, and units. The scri
 3. Give the model the output JSON and the evidence it needs to discuss it. Ask it to cite the source, explain the period and units, and state anything missing. If the result is `null`, it should say the data is insufficient rather than supplying a figure.
 4. Treat the conclusion as conditional. A single FCF value does not establish a fair price, a healthy investment thesis, or a portfolio action.
 
-## Check an AI-generated numerical claim
+## Check a model's FCF answer
 
 Ask the model to return only the fields in [the claim example](examples/fcf/claim-match.json). The model summarizes the computed result; it should not recompute or silently change it. Save that JSON locally, then compare it with the original statement input:
 
