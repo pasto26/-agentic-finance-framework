@@ -1,30 +1,15 @@
-# Sample Conversation: Geopolitical Risk & DCA Adjustment
+# Sample conversation: compare a contribution scenario
 
-*This is a demonstration chat log between a User and an AI Agent configured with the Portfolio DCA Guardrails and Risk Management prompt.*
+This is a fictional workflow example. It does not use real holdings, market events or predefined portfolio limits.
 
----
+**User:** I want to know whether a planned contribution would increase my technology exposure. My statement shows cash and individual holdings, but it does not show the sector exposures inside my funds.
 
-**User:** The stock market is crashing today because of a sudden military conflict in the Middle East. Oil prices spiked by 8%. I have $500 scheduled for my weekly DCA today. Should I sell my growth stocks to protect my capital, or should I buy more?
+**Research assistant:** I can compare the direct holdings across the two scenarios. I'll label the result as **direct exposure only** because the sector breakdown inside the funds is missing. I won't treat unmeasured fund exposure as zero.
 
-**AI Agent:**
-According to the **Geopolitical & Macro Risk Evaluation Chain**, let us systematically analyze this shock before taking any action. 
+To run the comparison, I'd use the same valuation date and currency for both scenarios and show which cash balance the calculation uses. I also need the size and destination of the planned contribution. If you want to compare the result to a policy limit, please supply your limit and whether it applies to direct holdings or the full portfolio including fund exposures.
 
-```
-Geopolitical Event (Conflict) ➡️ Oil surges 8% ➡️ Headline CPI pressure ➡️ Core CPI check ➡️ Rate expectations ➡️ Growth asset valuations
-```
-
-1. **Evaluate the Macro Shock:** The surge in oil is a supply-side shock.
-2. **Inflation Transmission:** This will increase Headline CPI next month. However, we must monitor if **Core CPI** (excluding food and energy) breaks above 3.5%. If Core CPI remains stable, central banks are unlikely to raise interest rates further.
-3. **Core Business Thesis:** Has this conflict damaged the business model or product demand of the assets in your portfolio? (e.g. cloud computing, index funds). No.
-4. **Conclusion:** This is classified as a **Noise Event** (macro-driven sentiment panic). Selling your core assets now during a panic would lock in unrealized losses, which violates **Forbidden Action Rule 1 (No Panic Liquidation)**.
-
-#### Action Plan for Today's $500 DCA:
-* **VIX Index Check:** The VIX has spiked to 32. 
-* **Rule Applied:** According to **Section 2 (Weight Adjustments)**, when VIX > 30, we allocate 100% of the standard budget + deploy 15% from cash reserves (Dry Powder) if available, because market panic creates high-margin-of-safety entry points.
-* **Domestic Currency Check:** The domestic currency is currently in the Neutral Range. No FX adjustment is needed.
-* **Allocation:**
-  1. Maintain 100% of your planned DCA into the core Index ETF (neutral stabilizer).
-  2. For the growth assets, deploy the DCA amount only if they have fallen into their designated **Pullback Entry Zones** (identified in the Researcher Agent reports).
-  3. Keep the cash reserve portion intact. Do not deploy 100% of your dry powder in a single day (violates Forbidden Rule 2).
-
-**Verdict:** Do not liquidate. Proceed with the adjusted DCA plan. Panic is a buyer's opportunity, but execute systematically over the cycle.
+**What a useful output would show:**
+- The scope of the calculation and inputs actually supplied.
+- Direct exposure before and after the illustrative contribution, if those inputs are available.
+- Fund look-through marked as unavailable.
+- No inferred risk tolerance, default concentration cap, or trade recommendation.

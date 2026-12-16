@@ -1,71 +1,63 @@
-# Agentic Finance Framework ⚡
+# Agentic Finance Framework
 
-A comprehensive, institutional-grade prompting framework to configure Large Language Models (LLMs) as disciplined, anti-bias financial research analysts and portfolio risk controllers. 
+Structured prompts for equity research and portfolio review, with a runnable example that keeps arithmetic separate from AI interpretation and checks the resulting numerical claim.
 
---- ◈ ---
+Use source data for facts, code for repeatable calculations, and the model to explain results and limitations. The framework helps make the reasoning auditable; it does not certify the data, guarantee model behavior, or recommend trades.
 
-## ⬢ What is this?
-Most AI assistants suffer from recency bias, headline hype, and lack of portfolio discipline when asked for financial analysis. They either repeat news headlines or blindly recommend "buying the dip."
+## Start here: reproduce one calculation
 
-This framework provides structured, mathematical, and logical guardrails (in the form of system prompts) to force LLMs to analyze assets through strict institutional risk gates before suggesting any action.
+Requires Python 3.10 or newer. No third-party packages, broker account, API key, or network connection.
 
-**Mantra:** `Valuation First ➡️ Numbers Second ➡️ Story Third ➡️ Action Last`
-
---- ◈ ---
-
-## ⬢ Supported AI Models & Platforms
-This framework is model-agnostic and optimized for advanced reasoning models (e.g. GPT-4o, Claude 3.5 Sonnet, Gemini 1.5/2.5 Pro). You can deploy these prompts in:
-
-1. **ChatGPT:** Use them in **Custom Instructions**, as a **Custom GPT** system prompt, or paste them directly into a new chat.
-2. **Claude.ai:** Load them into **Claude Projects** as project instructions or system prompts.
-3. **Gemini:** Create a custom **Gem** or paste them into Gemini Advanced.
-4. **Developer IDEs (Cursor / VS Code):** Paste them into your `.cursorrules` or system prompt files to build financial scrapers or automate portfolio calculations.
-5. **Auto-agents / MCP (Model Context Protocol):** Use these markdown files to define system contexts for your autonomous agents.
-
---- ◈ ---
-
-## ⬢ Core Framework Architecture
-
-### 1. The 5-Layer Checklist Gatekeeper
-Every asset under review must pass through five distinct analytical layers:
-- **Layer 1 — Valuation Gate (Hard Stop):** Verifies current market price against DCF Fair Value and Analyst Median Targets.
-- **Layer 2 — Financial Health Gate:** Analyzes Free Cash Flow (FCF), Gross Margins, and Debt-to-Equity trends.
-- **Layer 3 — Momentum Reality Check:** Flags "Late Entry Risks" if price speed exceeds +30% in 30 days.
-- **Layer 4 — Portfolio Impact Gate:** Evaluates Sector Concentration Caps and Opportunity Costs.
-- **Layer 5 — Catalyst Timeline:** Scans future dates (Earnings, macroeconomic interest rate announcements).
-
-### 2. Thesis Health Check (Pullback vs. Breakdown Detector)
-An evaluation system to distinguish a short-term market drop (Healthy Pullback) from a fundamental business failure (Structural Breakdown).
-
-### 3. Systematic DCA & FX Budget Scaling
-Adjusts period capital allocation based on market fear (VIX Index) and currency fluctuations (Domestic vs. Foreign exchange rates) to maximize cash efficiency.
-
-### 4. Consensus Target Update Protocol (48h Window)
-Replaces generic cooling-off periods with a 48-hour window post-earnings shock to allow institutional consensus targets to stabilize before re-calculating valuations.
-
---- ◈ ---
-
-## ⬢ File Structure
-```text
-agentic-finance-framework/
-├── LICENSE                      # MIT License
-├── README.md                    # Documentation
-├── prompts/
-│   ├── financial-researcher-agent.md   # Core Stock Researcher Prompt
-│   └── portfolio-dca-guardrails.md     # Risk & Capital Allocator Prompt
-└── examples/
-    ├── amd_analysis_report.md          # Sample Stock Analysis Output
-    └── portfolio_rebalancing_chat.md   # Sample Portfolio Risk Chat Log
+```sh
+python -B scripts/fcf.py examples/fcf/complete.json
+python -B -m unittest discover -s tests -v
 ```
 
---- ◈ ---
+On Windows, use `py` instead of `python` if that is how Python is installed.
 
-## ⬢ License
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-This license protects creators by explicitly stating that the project is provided "as is" without warranty or liability of any kind. Use for educational and testing purposes.
+The fictional company reports USD 120.50 million in operating cash flow and USD 40.25 million in **cash capital expenditure, expressed as a positive amount spent**. The script calculates free cash flow of **USD 80.25 million** and returns the definition, period, currency, units, source label, and inputs. If your filing shows the CapEx line as a negative cash outflow, convert that line to a positive spending amount when preparing the input. Do not invert the sign of operating cash flow.
 
---- ◈ ---
+```sh
+python -B scripts/fcf.py examples/fcf/missing-capex.json
+```
 
-## ⚡ Quick Tip for Custom GPTs / Gems
-When copy-pasting these prompts into Custom GPTs or Gems, set the **Temperature** to `0.2` (or lower) to enforce strict adherence to the 5-Layer Checklist and prevent creative hallucinations.
+This example emits `status: insufficient_data`, `result: null`, and lists the missing CapEx field. It does not substitute zero. An explicit zero value is valid.
 
+| Exit code | Meaning |
+|---|---|
+| 0 | The metric was computed. |
+| 1 | One or more required amounts are missing; the result is null. |
+| 2 | Input is invalid or the file could not be read. |
+
+Prepare both amounts from the same issuer, period, currency, and units. The script carries the supplied source label forward; it does not fetch or independently validate filings. This example uses one definition of free cash flow: operating cash flow less cash CapEx. It does not calculate risk, valuation, or a buy/sell signal.
+
+## Use the result with a model
+
+1. Record the filing or other source, its date, and its reporting units. Keep reported, estimated, and calculated figures separate.
+2. Run the computation before asking a model to interpret it.
+3. Give the model the output JSON and the evidence it needs to discuss it. Ask it to cite the source, explain the period and units, and state anything missing. If the result is `null`, it should say the data is insufficient rather than supplying a figure.
+4. Treat the conclusion as conditional. A single FCF value does not establish a fair price, a healthy investment thesis, or a portfolio action.
+
+## Check an AI-generated numerical claim
+
+Ask the model to return only the fields in [the claim example](examples/fcf/claim-match.json). The model summarizes the computed result; it should not recompute or silently change it. Save that JSON locally, then compare it with the original statement input:
+
+```sh
+python -B scripts/check_fcf_claim.py examples/fcf/complete.json examples/fcf/claim-match.json
+python -B scripts/check_fcf_claim.py examples/fcf/complete.json examples/fcf/claim-wrong-period.json
+python -B scripts/check_fcf_claim.py examples/fcf/missing-capex.json examples/fcf/claim-invented-fcf.json
+```
+
+The first command matches. The second rejects the wrong period even though the number is unchanged. The third rejects a fabricated result when a required input is missing. The validator checks the metric definition, exact numeric value, data status, missing inputs, and statement context. Exit codes: 0 matches, 1 mismatch, 2 invalid input. This does not fact-check the original filing or validate narrative claims in free-form prose.
+
+## Research Checklist and prompts
+
+- **Stock research:** `prompts/financial-researcher-agent.md` covers valuation, financial health, price behavior, portfolio context, and catalysts, without universal pass/fail thresholds.
+- **Portfolio and DCA:** `prompts/portfolio-dca-guardrails.md` compares user-supplied contribution scenarios without default allocation thresholds or trade instructions.
+- **Illustrative outputs:** `examples/amd_analysis_report.md` and `examples/portfolio_rebalancing_chat.md` use fictional inputs, not current market evidence or recommendations. Historical filenames are retained for link compatibility.
+
+The prompts can be used as instructions in a chat or agent that accepts them. Model behavior varies; use source checks and known-answer examples instead of relying on generation settings to prevent fabricated numbers.
+
+## License
+
+The existing project uses the [MIT License](LICENSE).

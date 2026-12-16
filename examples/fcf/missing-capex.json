@@ -1,0 +1,13 @@
+{
+  "statement": {
+    "issuer": "Example Company (fictional)",
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "currency": "USD",
+    "unit": "millions",
+    "source": "Synthetic fixture, not a filing"
+  },
+  "cash_flow": {
+    "operating_cash_flow": "120.50"
+  }
+}

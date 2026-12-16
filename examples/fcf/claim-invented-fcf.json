@@ -1,0 +1,15 @@
+{
+  "metric": "free_cash_flow",
+  "definition": "operating_cash_flow - cash_capital_expenditure",
+  "status": "computed",
+  "result": "120.50",
+  "statement": {
+    "issuer": "Example Company (fictional)",
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "currency": "USD",
+    "unit": "millions",
+    "source": "Synthetic fixture, not a filing"
+  },
+  "missing_fields": []
+}
